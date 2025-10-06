@@ -1,180 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DhanaLaxmi Menu Selector</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lodgify Hotel Management Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-green-50 flex items-center justify-center min-h-screen font-sans">
-  <button id="openMenu" class="bg-gradient-to-r from-green-500 to-lime-500 text-white px-6 py-3 rounded-lg shadow-lg hover:from-green-600 hover:to-lime-600 transition-all">
-    Open Menu
-  </button>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Reservations</a></li>
+                <li><a href="#">Rooms</a></li>
+                <li><a href="#">Guests</a></li>
+                <li><a href="#">Messages</a></li>
+                <li><a href="#">Reviews</a></li>
+                <li><a href="#">Settings</a></li>
+            </ul>
+        </nav>
 
-  <!-- Popup Dialog -->
-  <div id="menuDialog" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-    <div class="bg-white rounded-2xl shadow-xl max-w-6xl w-full max-h-[90vh] overflow-hidden flex flex-col">
-      <div class="p-6 border-b border-green-200">
-        <h2 class="text-2xl font-bold text-green-800">Add Items from Menu</h2>
-        <p class="text-green-700">Select items from the menu categories on the left and configure quantity and notes on the right.</p>
-      </div>
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Navigation -->
+            <header class="top-nav">
+                <div class="user-profile">
+                    <img src="user-avatar.jpg" alt="User Avatar">
+                    <span>John Doe</span>
+                </div>
+                <button class="logout-btn">Logout</button>
+            </header>
 
-      <div class="flex flex-1 overflow-hidden">
-        <!-- Left Panel -->
-        <div class="w-1/2 border-r border-green-200 p-6 overflow-y-auto">
-          <div id="menuList" class="space-y-6"></div>
+            <!-- Dashboard Overview -->
+            <section class="overview">
+                <div class="stat-card">
+                    <h3>Total Revenue</h3>
+                    <p>$45,000</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Occupancy Rate</h3>
+                    <p>85%</p>
+                </div>
+                <div class="stat-card">
+                    <h3>New Reservations</h3>
+                    <p>120</p>
+                </div>
+            </section>
+
+            <!-- Guest Profiles -->
+            <section class="guest-profiles">
+                <h2>Guest Profiles</h2>
+                <div class="guest-card">
+                    <img src="guest-avatar.jpg" alt="Guest Avatar">
+                    <div>
+                        <h3>Jane Smith</h3>
+                        <p>Booking ID: 12345</p>
+                        <p>Status: Confirmed</p>
+                    </div>
+                </div>
+                <!-- More guest cards can be added here -->
+            </section>
+
+            <!-- Messages -->
+            <section class="messages">
+                <h2>Messages</h2>
+                <div class="message">
+                    <p><strong>John Doe:</strong> "Looking forward to my stay!"</p>
+                    <span>2 hours ago</span>
+                </div>
+                <!-- More messages can be added here -->
+            </section>
         </div>
-
-        <!-- Right Panel -->
-        <div class="w-1/2 p-6 flex flex-col" id="detailsPanel">
-          <div id="itemDetails" class="flex-1 flex items-center justify-center text-gray-400">
-            <p>Select an item from the menu to view details</p>
-          </div>
-        </div>
-      </div>
-
-      <div id="addedItemsSection" class="hidden px-6 py-4 border-t border-green-200 bg-gradient-to-r from-green-50 to-lime-50 overflow-y-auto max-h-48">
-        <h3 class="mb-4 text-green-800 font-medium">Added Items</h3>
-        <div id="addedItemsList" class="space-y-3"></div>
-        <div class="border-t border-green-200 pt-3 mt-4 flex justify-between items-center">
-          <span class="font-medium text-green-800">Total Amount:</span>
-          <span id="totalAmount" class="font-bold text-green-700 text-lg">₹0</span>
-        </div>
-      </div>
-
-      <div class="p-6 pt-4 border-t border-green-200">
-        <button id="doneButton" class="w-full bg-gradient-to-r from-green-600 to-lime-600 hover:from-green-700 hover:to-lime-700 text-white py-3 rounded-lg font-medium">
-          DONE
-        </button>
-      </div>
     </div>
-  </div>
-
-  <script>
-    const menuItems = [
-      { id: 'mc1', name: 'North Thali', price: 320, category: 'Main Course' },
-      { id: 'mc2', name: 'Odia Thali', price: 280, category: 'Main Course' },
-      { id: 'mc3', name: 'Bahubali Thali', price: 450, category: 'Main Course' },
-      { id: 'mc4', name: 'Andhra Thali', price: 350, category: 'Main Course' },
-      { id: 'sv1', name: 'Paneer Tikka', price: 220, category: 'Starters - Veg' },
-      { id: 'sv2', name: 'Mushroom Pepper Dry', price: 180, category: 'Starters - Veg' },
-      { id: 'sv3', name: 'Babycorn Capsicum', price: 160, category: 'Starters - Veg' },
-      { id: 'snv1', name: 'Chicken Kabab', price: 280, category: 'Starters - NonVeg' },
-      { id: 'snv2', name: 'Mutton Chap', price: 320, category: 'Starters - NonVeg' },
-      { id: 'snv3', name: 'Malai Prawn', price: 380, category: 'Starters - NonVeg' },
-      { id: 'd1', name: 'Ice Cream', price: 80, category: 'Desert' },
-      { id: 'd2', name: 'Gulab Jamun', price: 60, category: 'Desert' },
-    ];
-
-    const openMenu = document.getElementById("openMenu");
-    const menuDialog = document.getElementById("menuDialog");
-    const menuList = document.getElementById("menuList");
-    const itemDetails = document.getElementById("itemDetails");
-    const addedItemsSection = document.getElementById("addedItemsSection");
-    const addedItemsList = document.getElementById("addedItemsList");
-    const totalAmount = document.getElementById("totalAmount");
-    const doneButton = document.getElementById("doneButton");
-
-    let selectedItem = null;
-    let addedItems = [];
-
-    openMenu.onclick = () => menuDialog.classList.remove("hidden");
-    menuDialog.onclick = (e) => {
-      if (e.target === menuDialog) menuDialog.classList.add("hidden");
-    };
-
-    const grouped = {};
-    menuItems.forEach(item => {
-      if (!grouped[item.category]) grouped[item.category] = [];
-      grouped[item.category].push(item);
-    });
-
-    for (const [category, items] of Object.entries(grouped)) {
-      const section = document.createElement("div");
-      section.innerHTML = `<h3 class="mb-3 text-green-800 border-b border-green-200 pb-2">${category}</h3>`;
-      items.forEach(item => {
-        const div = document.createElement("div");
-        div.className = "p-3 rounded-lg border border-green-200 hover:border-green-400 hover:bg-green-50 cursor-pointer transition-all mb-2";
-        div.innerHTML = `<div class="flex justify-between items-center"><span>${item.name}</span><span class="text-green-700 font-medium">₹${item.price}</span></div>`;
-        div.onclick = () => showItemDetails(item);
-        section.appendChild(div);
-      });
-      menuList.appendChild(section);
-    }
-
-    function showItemDetails(item) {
-      selectedItem = item;
-      itemDetails.innerHTML = `
-        <div class="border border-green-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
-          <div class="bg-gradient-to-r from-green-50 to-lime-50 p-4">
-            <h3 class="text-lg font-semibold text-green-800">${item.name}</h3>
-            <p class="text-green-700">₹${item.price}</p>
-          </div>
-          <div class="p-6 space-y-4 flex-1 flex flex-col">
-            <div>
-              <label class="block text-sm font-medium text-green-700 mb-1">Quantity</label>
-              <div class="flex items-center gap-2">
-                <button id="decBtn" class="border border-green-300 text-green-700 px-2 py-1 rounded">-</button>
-                <input id="qtyInput" type="number" value="1" min="1" class="w-16 text-center border border-green-300 rounded p-1">
-                <button id="incBtn" class="border border-green-300 text-green-700 px-2 py-1 rounded">+</button>
-              </div>
-            </div>
-            <div>
-              <label class="block text-sm font-medium text-green-700 mb-1">Notes for Chef</label>
-              <textarea id="notesInput" rows="3" placeholder="Any special instructions..." class="w-full border border-green-300 rounded p-2 focus:outline-none"></textarea>
-            </div>
-            <button id="addBtn" class="w-full bg-gradient-to-r from-green-500 to-lime-500 text-white py-2 rounded-lg hover:from-green-600 hover:to-lime-600 mt-auto">Add to Order</button>
-          </div>
-        </div>
-      `;
-
-      const qtyInput = itemDetails.querySelector("#qtyInput");
-      itemDetails.querySelector("#incBtn").onclick = () => qtyInput.value = +qtyInput.value + 1;
-      itemDetails.querySelector("#decBtn").onclick = () => qtyInput.value = Math.max(1, +qtyInput.value - 1);
-
-      itemDetails.querySelector("#addBtn").onclick = () => {
-        const qty = +qtyInput.value;
-        const notes = itemDetails.querySelector("#notesInput").value.trim();
-        addedItems.push({ item, quantity: qty, notes });
-        updateAddedItems();
-        itemDetails.innerHTML = `<div class="flex items-center justify-center text-green-600 font-medium h-full">✔ ${item.name} added!</div>`;
-        setTimeout(() => itemDetails.innerHTML = `<p class="text-gray-400">Select an item from the menu to view details</p>`, 1000);
-      };
-    }
-
-    function updateAddedItems() {
-      addedItemsSection.classList.remove("hidden");
-      addedItemsList.innerHTML = "";
-      let total = 0;
-      addedItems.forEach(({ item, quantity, notes }) => {
-        total += item.price * quantity;
-        const div = document.createElement("div");
-        div.className = "bg-white rounded-lg border border-green-200 p-4 shadow-sm";
-        div.innerHTML = `
-          <div class="flex justify-between items-start">
-            <div>
-              <div class="font-medium text-green-800">${item.name} <span class="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs">x${quantity}</span></div>
-              ${notes ? `<p class="text-sm text-gray-500 mt-1">Note: ${notes}</p>` : ""}
-            </div>
-            <div class="text-right">
-              <div class="font-medium text-green-700">₹${item.price * quantity}</div>
-              <div class="text-xs text-gray-500">₹${item.price} each</div>
-            </div>
-          </div>
-        `;
-        addedItemsList.appendChild(div);
-      });
-      totalAmount.textContent = "₹" + total;
-    }
-
-    doneButton.onclick = () => {
-      console.log("Added items:", addedItems);
-      addedItems = [];
-      addedItemsList.innerHTML = "";
-      addedItemsSection.classList.add("hidden");
-      totalAmount.textContent = "₹0";
-      menuDialog.classList.add("hidden");
-    };
-  </script>
 </body>
 </html>
